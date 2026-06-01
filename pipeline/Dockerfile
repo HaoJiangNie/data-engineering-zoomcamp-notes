@@ -1,11 +1,14 @@
 FROM python:3.13.11-slim
 
-RUN pip install --no-cache-dir --timeout 120 --retries 10 \
-    -i https://pypi.tuna.tsinghua.edu.cn/simple \
-    pandas pyarrow
+WORKDIR /code
+ENV PATH="/code/.venv/bin:$PATH" \
+    UV_DEFAULT_INDEX="https://pypi.tuna.tsinghua.edu.cn/simple"
 
-WORKDIR /app
+RUN pip install --no-cache-dir uv -i "$UV_DEFAULT_INDEX"
 
-COPY pipeline.py pipeline.py
+COPY pyproject.toml .python-version uv.lock ./
+RUN uv sync --frozen --no-dev --default-index "$UV_DEFAULT_INDEX"
 
-ENTRYPOINT ["python", "pipeline.py"]
+COPY ingest_data.py .
+
+ENTRYPOINT ["uv", "run", "--no-sync", "python", "ingest_data.py"]
