@@ -1,0 +1,10 @@
+data/
+fhvhv/
+tmp/
+zones/
+fhvhv_tripdata_2021-01.csv
+wakatime_test
+*:Zone.Identifier
+._SUCCESS.crc
+*.crc
+_SUCCESS
